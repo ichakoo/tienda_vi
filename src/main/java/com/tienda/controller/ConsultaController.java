@@ -60,5 +60,15 @@ public class ConsultaController {
         model.addAttribute("precioSup", precioSup);
         return "consultas/listado";
     }
+    //Práctica #2 Consulta ampliada 
+    @PostMapping("/consultaAmpliada")
+    public String consultaAmpliada(@RequestParam(defaultValue = "") String texto,
+            @RequestParam(defaultValue = "0") int existenciasMin, Model model) {
+        var productos = productoService.consultaAmpliada(texto, existenciasMin);
+        model.addAttribute("productos", productos);
+        model.addAttribute("texto", texto);
+        model.addAttribute("existenciasMin", existenciasMin);
+        return "consultas/listado";
+    }
 
 }

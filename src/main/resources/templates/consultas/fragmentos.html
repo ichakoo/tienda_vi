@@ -69,10 +69,35 @@
     <div th:replace="~{consultas/fragmentos :: frmConsulta('primary', #{consultas.derivadas}, '/consultas/consultaDerivada')}"></div>
     <div th:replace="~{consultas/fragmentos :: frmConsulta('warning', #{consultas.jpql}, '/consultas/consultaJPQL')}"></div>
     <div th:replace="~{consultas/fragmentos :: frmConsulta('success', #{consultas.sql}, '/consultas/consultaSQL')}"></div>
+    
+    <!-- Práctica #2 Consulta ampliada -->
     <div class="col">
-        <div class="card text-center bg-danger text-white p-3">
-            <h5>Aca va la practica 2</h5>
-        </div>
+        <form method="post" th:action="@{/consultas/consultaAmpliada}" class="was-validated">
+            <div class="card p-3">
+                <div class="card-header text-center text-white bg-danger">
+                    <h5>[[#{consultas.ampliada}]]</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label>[[#{consultas.texto}]]</label>
+                        <input type="text" name="texto"
+                               th:value="${texto}" maxlength="50"
+                               class="form-control"/>
+                    </div>
+                    <div class="mb-3">
+                        <label>[[#{consultas.existencias.minimas}]]</label>
+                        <input type="number" name="existenciasMin"
+                               th:value="${existenciasMin}" min="0" step="1"
+                               class="form-control" required/>
+                    </div>
+                </div>
+                <div class="card-footer text-center">
+                    <button type="submit" class="btn btn-danger text-white">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                </div>
+            </div>
+        </form>
     </div>
 </section>
     

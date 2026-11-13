@@ -80,5 +80,11 @@ public class ProductoService {
     public List<Producto> consultaSQL(double precioInf, double precioSup) {
         return productoRepository.consultaSQL(precioInf, precioSup);
     }  
+    
+     //Práctica #2 consulta ampliada por texto en la descripción y las existencias mínimas
+    @Transactional(readOnly = true)
+    public List<Producto> consultaAmpliada(String texto, int existenciasMin) {
+        return productoRepository.consultaAmpliada(texto == null ? "" : texto.trim(), existenciasMin);
+    }
        
 }
