@@ -6,6 +6,7 @@ import jakarta.validation.constraints.Size;
 import java.io.Serializable;
 import lombok.Getter;
 import lombok.Setter;
+import java.util.List;
 
 @Getter
 @Setter
@@ -32,5 +33,8 @@ public class Categoria implements Serializable {
     
     @Column(nullable=false)
     private boolean activo;
+    
+    @OneToMany(mappedBy = "categoria")
+    private List<Producto> productos;
     
 }
